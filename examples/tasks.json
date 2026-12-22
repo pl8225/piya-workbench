@@ -1,0 +1,44 @@
+[
+  {
+    "id": "layout",
+    "name": "Synthetic layout check",
+    "priority": 0,
+    "model": "worker-A",
+    "effort": "balanced",
+    "accept": "Two fixture widths produce non-overlapping controls.",
+    "deps": [],
+    "locks": [
+      "fixture-layout"
+    ],
+    "approval": "granted"
+  },
+  {
+    "id": "copy",
+    "name": "Synthetic copy check",
+    "priority": 1,
+    "model": "worker-A",
+    "effort": "balanced",
+    "accept": "All sample labels are readable.",
+    "deps": [],
+    "locks": [
+      "fixture-copy"
+    ],
+    "approval": "granted"
+  },
+  {
+    "id": "verify-device",
+    "name": "Synthetic handheld acceptance",
+    "priority": 1,
+    "model": "worker-A",
+    "effort": "balanced",
+    "accept": "Reviewer confirms keyboard dismiss remains stable on designated fixture device.",
+    "deps": [
+      "layout"
+    ],
+    "locks": [
+      "fixture-device"
+    ],
+    "approval": "required",
+    "gate": "device"
+  }
+]
